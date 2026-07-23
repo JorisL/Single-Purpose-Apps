@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<!-- saved from url=(0014)about:internet -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Glider Documentation</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg2: #f6f6f5;
+    --bg3: #ececea;
+    --text: #1d1d1f;
+    --text2: #6e6e73;
+    --border: #e2e2e0;
+    --border2: #c9c9c7;
+    --accent: #2f6fde;
+    --accent-text: #ffffff;
+    --link: #2f6fde;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e1f22;
+      --bg2: #26272b;
+      --bg3: #303136;
+      --text: #e8e8ea;
+      --text2: #9a9aa2;
+      --border: #34353a;
+      --border2: #46474d;
+      --accent: #5b8def;
+      --accent-text: #ffffff;
+      --link: #7aa5f2;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 20px;
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar b { font-size: 15px; font-weight: 600; }
+  .topbar span { font-size: 12px; color: var(--text2); }
+  .layout {
+    display: flex;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 0 20px;
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 41px;
+    flex: 0 0 230px;
+    max-height: calc(100vh - 41px);
+    overflow-y: auto;
+    padding: 20px 0 40px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  nav.sidebar .nav-group {
+    margin: 14px 0 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text2);
+  }
+  nav.sidebar a {
+    display: block;
+    padding: 2px 8px;
+    color: var(--text);
+    text-decoration: none;
+    border-radius: 4px;
+  }
+  nav.sidebar a.sub {
+    padding-left: 22px;
+    color: var(--text2);
+  }
+  nav.sidebar a:hover { background: var(--bg3); }
+  main {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 0 80px;
+  }
+  section.doc {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0 28px;
+  }
+  section.doc:last-child { border-bottom: none; }
+  h1, h2, h3 { line-height: 1.3; scroll-margin-top: 56px; }
+  h1 { font-size: 24px; margin: 12px 0 10px; }
+  h2 { font-size: 17px; margin: 26px 0 8px; }
+  h3 { font-size: 15px; margin: 20px 0 6px; }
+  p, ul, ol { margin: 10px 0; }
+  li { margin: 3px 0; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.5px 4px;
+  }
+  pre {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    overflow-x: auto;
+  }
+  pre code { background: none; border: none; padding: 0; }
+  blockquote {
+    margin: 10px 0;
+    padding: 2px 14px;
+    border-left: 3px solid var(--border2);
+    color: var(--text2);
+  }
+  .table-wrap { overflow-x: auto; }
+  table {
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 10px 0;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--bg2); font-weight: 600; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  .prompt-wrap { position: relative; }
+  .prompt-wrap pre {
+    padding-top: 34px;
+    max-height: 480px;
+    overflow: auto;
+    /* the prompt's prose is deliberately not hard-wrapped; soft-wrap it */
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font: 12px/1 inherit;
+    font-family: inherit;
+    padding: 5px 12px;
+    border: 1px solid var(--border2);
+    border-radius: 5px;
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .copy-btn:active { background: var(--bg3); }
+  .hint { font-size: 13px; color: var(--text2); }
+  @media (max-width: 860px) {
+    .layout { flex-direction: column; gap: 0; }
+    nav.sidebar {
+      position: static;
+      flex: none;
+      width: 100%;
+      max-height: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <b>Glider Documentation</b>
+  <span>Glider Core 1.3</span>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <a href="https://glider-app.netlify.app/docs.html#quickstart">Glider quickstart</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#quickstart-use-an-app">Use an app</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#quickstart-edit-the-app">Edit the app</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#quickstart-save">Save</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#quickstart-settings">Settings</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#quickstart-make-your-own-app">Make your own app</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#quickstart-building-from-source">Building from source</a>
+    <div class="nav-group">Manual</div>
+    <a href="https://glider-app.netlify.app/docs.html#overview">Overview</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#overview-what-glider-is">What Glider is</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#overview-the-three-names">The three names</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#overview-how-a-glider-file-works">How a Glider file works</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#overview-the-app-model">The app model</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#overview-where-changes-live">Where changes live</a>
+    <a href="https://glider-app.netlify.app/docs.html#using-glider">Using Glider</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#using-glider-the-shell">The shell</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#using-glider-the-three-views">The three views</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#using-glider-saving">Saving</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#using-glider-storage-modes-settings-storage">Storage modes (Settings → Storage)</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#using-glider-settings">Settings</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#using-glider-eject-growing-out-of-the-built-in-editor">Eject: growing out of the built-in editor</a>
+    <a href="https://glider-app.netlify.app/docs.html#writing-apps">Writing Glider apps</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#writing-apps-the-injected-api">The injected API</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#writing-apps-minimal-example">Minimal example</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#writing-apps-optional-jet-syntax">Optional: Jet syntax</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#writing-apps-theming-use-the-shell-variables">Theming: use the shell variables</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#writing-apps-error-behavior-while-developing">Error behavior while developing</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#writing-apps-portability">Portability</a>
+    <a href="https://glider-app.netlify.app/docs.html#file-format">The Glider file format</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#file-format-the-store-tag">The store tag</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#file-format-the-core-version-stamp">The core version stamp</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#file-format-how-saving-works">How saving works</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#file-format-compatibility-goals">Compatibility goals</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#file-format-historical-identifiers">Historical identifiers</a>
+    <a href="https://glider-app.netlify.app/docs.html#hangar">Hangar — the iOS container</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#hangar-what-it-does">What it does</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#hangar-the-bridge-summary">The bridge (summary)</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#hangar-core-versions-and-upgrades">Core versions and upgrades</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#hangar-repo-specifics">Repo specifics</a>
+    <a href="https://glider-app.netlify.app/docs.html#aircraft">Aircraft — the multi-window version</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#aircraft-what-it-adds-over-glider">What it adds over Glider</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#aircraft-relationship-to-glider">Relationship to Glider</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#aircraft-building-and-running">Building and running</a>
+    <a href="https://glider-app.netlify.app/docs.html#development">Developing this repo</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#development-layout">Layout</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#development-build-amp-dev">Build &amp;amp; dev</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#development-process-rules-from-claude-md-binding">Process rules (from CLAUDE.md — binding)</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#development-conventions">Conventions</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#development-where-agents-should-look">Where agents should look</a>
+    <div class="nav-group">For agents</div>
+    <a href="https://glider-app.netlify.app/docs.html#for-agents">For agents</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#for-agents-prompt-block">The prompt block</a>
+    <a class="sub" href="https://glider-app.netlify.app/docs.html#for-agents-reference">Working on Glider itself</a>
+  </nav>
+  <main>
+<section class="doc">
+<h1 id="quickstart">Glider quickstart</h1>
+<p>Glider is a <strong>single HTML file that is a whole app</strong>: a small React app (its
+source code), its data, and the runtime that runs and edits it, all in one
+self-saving file — in the spirit of TiddlyWiki, but aimed at tiny
+single-purpose apps (a Scrabble scorer, a book log, a packing list) instead of
+a wiki.</p>
+<h2 id="quickstart-use-an-app">Use an app</h2>
+<p>Open a Glider file (e.g. <code>dist/glider.html</code>, or any example in
+<code>dist/glider-examples/</code>) in a browser. That's it — the app renders under a
+thin menubar showing its name. By default your changes are also remembered by
+the browser, so reopening the same file picks up where you left off.</p>
+<h2 id="quickstart-edit-the-app">Edit the app</h2>
+<p>Menubar <strong>☰ → Edit Code</strong> (or ⌘E / Ctrl+E) opens a split view: code editor on
+the left, live app on the right. The app is one JSX file that defines
+<code>function App()</code>. A few globals are injected — click <strong>▸ Globals</strong> at the top
+of the editor for the reference. The essentials:</p>
+<pre><code class="language-jsx">const { data, setData } = useGlider({ count: 0 })  // persistent data; setData merges keys
+setAppTitle('My Counter')                          // rename the app
+useMenu([{ label: 'Reset', onClick: () =&gt; setData({ count: 0 }) }])  // add ☰ items
+</code></pre>
+<p>Edits re-render live as you type. If the code doesn't compile, an error banner
+shows and the last good version keeps running.</p>
+<h2 id="quickstart-save">Save</h2>
+<p><strong>☰ → Save</strong> (or ⌘S / Ctrl+S) writes the whole thing — runtime, your code,
+your data, your settings — back into one HTML file:</p>
+<ul>
+<li>In a browser with the File System Access API (Chrome/Edge), <strong>Save As…</strong>
+picks a file once, then <strong>Save</strong> overwrites it in place.</li>
+<li>Otherwise Save downloads a fresh copy.</li>
+<li>Inside <strong>Hangar</strong> (the iOS container app), saving is automatic.</li>
+</ul>
+<p>A dot next to the app name means unsaved changes. Send the saved file to
+anyone — it's the entire app.</p>
+<h2 id="quickstart-settings">Settings</h2>
+<p><strong>☰ → Settings…</strong> covers the app name, appearance (light/dark shell and
+editor themes), where changes live between visits (browser storage vs
+manual-save-only), a view of the app's raw data with a reset button, and
+the Glider Core version. The <strong>Jet syntax</strong> toggle (an opt-in
+Swift-flavored alternative to JSX — off by default, see
+<a href="https://glider-app.netlify.app/docs.html#writing-apps"><code>manual/writing-apps.md</code></a>) lives in the Editor
+view instead, next to <strong>▸ Globals</strong>.</p>
+<h2 id="quickstart-make-your-own-app">Make your own app</h2>
+<p>Easiest path: open <code>dist/glider.html</code>, edit the code (it ships with a
+Scrabble scorer that demonstrates the whole API), rename it in Settings, and
+Save As… under a new name. When an app outgrows the built-in editor,
+<strong>☰ → Eject as Zip…</strong> unpacks it into <code>index.html</code> + <code>app.jsx</code> + <code>data.json</code>
+for editing in a real editor (serve the folder over HTTP; saving from the
+page re-packs it into a single file).</p>
+<h2 id="quickstart-building-from-source">Building from source</h2>
+<pre><code>npm install
+npm run dev      # dev-serve Glider
+npm run build    # dist/glider.html, dist/aircraft.html, dist/glider-examples/
+</code></pre>
+<p>Want more? The full manual is in <a href="https://glider-app.netlify.app/docs.html#overview"><code>manual/</code></a> — start with
+<a href="https://glider-app.netlify.app/docs.html#overview"><code>manual/overview.md</code></a>.</p>
+
+</section>
+<section class="doc">
+<h1 id="overview">Overview</h1>
+<h2 id="overview-what-glider-is">What Glider is</h2>
+<p>Glider is a tool for making and carrying <strong>tiny single-purpose apps</strong> — a
+Scrabble scorer, a book log grouped by author, a receipt splitter — each one a
+single self-contained HTML file. Like TiddlyWiki, the file <em>is</em> the
+application: it carries its own runtime, its own editor, its own data, and it
+can save itself back out as a new copy of the file. Unlike TiddlyWiki, Glider
+is not a wiki; each file is exactly one app.</p>
+<p>Opening a Glider file in any modern browser runs the app. Editing it needs
+nothing but the file itself — a code editor is built in. Saving produces a new
+complete HTML file (or overwrites the old one in place, in browsers that
+allow it). The long-term goal (see <code>CLAUDE.md</code>) is API compatibility with
+TiddlyWiki save servers such as tiddlyhost.com, so a Glider file could live on
+one masquerading as a TiddlyWiki.</p>
+<h2 id="overview-the-three-names">The three names</h2>
+<p>This repo contains three related things (full history in <code>NAMING.md</code>):</p>
+<ul>
+<li><strong>Glider</strong> (<code>glider/</code> → <code>dist/glider.html</code>) — the simple one-app version
+described above. One file = one app: menubar, live code editor, settings,
+save. When unqualified, "Glider" means this. This manual is mostly about it.</li>
+<li><strong>Aircraft</strong> (<code>aircraft/</code> → <code>dist/aircraft.html</code>) — the original,
+full-featured multi-window version: many apps, libraries, notes, and
+datasets in one file, four window-management styles, a command palette. See
+<a href="https://glider-app.netlify.app/docs.html#aircraft">Aircraft</a>.</li>
+<li><strong>Hangar</strong> (<code>hangar/</code>) — a native iOS container app (SwiftUI + WKWebView)
+that holds a library of Glider files, runs each in its own web view, and
+autosaves them to disk. See <a href="https://glider-app.netlify.app/docs.html#hangar">Hangar</a>.</li>
+</ul>
+<h2 id="overview-how-a-glider-file-works">How a Glider file works</h2>
+<p>A built Glider file is ordinary HTML containing:</p>
+<ul>
+<li>the <strong>runtime</strong> ("Glider Core"): React 18, Babel standalone, the CodeMirror
+editor, and the shell chrome, all inlined by <code>vite-plugin-singlefile</code>;</li>
+<li>the <strong>store</strong>: a <code>&lt;script id="glider-store" type="application/json"&gt;</code> tag
+holding the app's name, JSX source code, data blob, and settings;</li>
+<li>a <code>&lt;meta name="glider-core"&gt;</code> tag stamping the core version that wrote it.</li>
+</ul>
+<p>On load, the runtime reads the store, transpiles the JSX source in the
+browser, and renders the resulting <code>App</code> component. On save, it serializes
+the live document — current code, data, and settings included — back into a
+complete HTML string and writes it out. Code, data, and chrome never leave
+the file.</p>
+<h2 id="overview-the-app-model">The app model</h2>
+<p>An app is one JSX source file defining <code>function App()</code>. It runs against a
+deliberately tiny injected API:</p>
+<ul>
+<li><code>useGlider(defaults?)</code> → <code>{ data, setData }</code> — the app's single persistent
+JSON data blob; <code>setData(partial)</code> merges top-level keys.</li>
+<li><code>setAppTitle(name)</code> — rename the app (shows in the menubar and file name).</li>
+<li><code>useMenu([{ label, onClick }])</code> — put items in the ☰ menu.</li>
+<li><code>requestNetwork()</code> — ask a Hangar host to offer the user a network toggle
+(apps have no network inside Hangar by default; a no-op in browsers).</li>
+<li>React 18 plus the common hooks (<code>useState</code>, <code>useEffect</code>, <code>useRef</code>,
+<code>useCallback</code>, <code>useMemo</code>, <code>useReducer</code>, <code>useId</code>).</li>
+</ul>
+<p>No imports, no build step, no package.json — the file is the whole toolchain.
+Details in <a href="https://glider-app.netlify.app/docs.html#writing-apps">Writing apps</a>.</p>
+<h2 id="overview-where-changes-live">Where changes live</h2>
+<p>Between visits, changes persist according to a per-browser storage mode:
+browser-local snapshots (the default), manual (nothing outside the file), or
+Hangar-managed autosave. Saving the file is always what makes changes
+portable. Details in <a href="https://glider-app.netlify.app/docs.html#using-glider">Using Glider</a> and
+<a href="https://glider-app.netlify.app/docs.html#file-format">File format</a>.</p>
+
+</section>
+<section class="doc">
+<h1 id="using-glider">Using Glider</h1>
+<h2 id="using-glider-the-shell">The shell</h2>
+<p>A running Glider file shows a thin fixed menubar — the app's name on the
+left (with a dot when there are unsaved changes), a ☰ button on the right —
+and the app below it. The ☰ menu contains, in order:</p>
+<ol>
+<li>any items the app registered via <code>useMenu</code> (e.g. "Clear History");</li>
+<li><strong>Edit Code</strong> / <strong>Close Editor</strong> and <strong>Settings…</strong> / <strong>Close Settings</strong> —
+inside Hangar this item reads <strong>Edit Code (in Glider)</strong> to distinguish it
+from Hangar's own native editor;</li>
+<li><strong>Save</strong>, <strong>Save As…</strong> (only in browsers with the File System Access API),
+and <strong>Eject as Zip…</strong> (only in browsers — not inside Hangar).</li>
+</ol>
+<p>Keyboard shortcuts: <strong>⌘S / Ctrl+S</strong> saves, <strong>⌘E / Ctrl+E</strong> toggles the editor.
+Escape or clicking outside closes the menu. Inside Hangar the HTML menubar is
+hidden and the same menu appears in the native navigation bar instead.</p>
+<h2 id="using-glider-the-three-views">The three views</h2>
+<ul>
+<li><strong>App</strong> — the default; just the app.</li>
+<li><strong>Editor</strong> — a split view: CodeMirror editor on the left, the live app on
+the right. Edits flow to the app after a ~250 ms pause in typing. The
+editor header has a read-only <strong>Globals</strong> section (click <strong>▸ Globals</strong>)
+documenting the injected API, and a <strong>Jet syntax</strong> toggle (off by
+default) next to it that lets the app's code use Jet — a Swift-flavored
+alternative syntax with labeled arguments and trailing closures, e.g.
+<code>div(class: "app") { h1 { "Hello" } }</code> instead of JSX; the Globals section
+lists the extra Jet element functions (<code>div</code>, <code>h1</code>, <code>fragment</code>, …) while
+it's on. See <a href="https://glider-app.netlify.app/docs.html#writing-apps">Writing apps</a> for the syntax tour. If an
+edit doesn't compile, a red banner shows the error (message, line/column,
+and a code frame) — if the error looks like Jet syntax written with the
+toggle off, the banner adds a line pointing at the toggle — while the last
+good version keeps rendering; if the app throws at runtime, an error
+screen appears with an <strong>Open Editor</strong> button.</li>
+<li><strong>Settings</strong> — see below. The app stays mounted (hidden) under Settings, so
+its in-memory state survives.</li>
+</ul>
+<h2 id="using-glider-saving">Saving</h2>
+<p><strong>Save</strong> rewrites the entire document — runtime, current code, data, and
+settings — as one self-contained HTML file, then hands it off down this
+priority list:</p>
+<ol>
+<li><strong>Hangar bridge</strong> — inside Hangar, the file is written directly to the
+library; there's no download UI and saving is also automatic (see below).</li>
+<li><strong>File handle</strong> — if you've done <strong>Save As…</strong> (Chrome/Edge), Save
+overwrites that same file in place from then on.</li>
+<li><strong>Download</strong> — otherwise, Save downloads a fresh copy named after the app
+(e.g. <code>scrabble-scorer.html</code>).</li>
+</ol>
+<p>The dirty dot next to the name clears on save. Settings → Storage also offers
+<strong>Download a Copy</strong>, which saves a duplicate without touching the Save-As file
+handle or the dirty state — useful for sharing.</p>
+<h2 id="using-glider-storage-modes-settings-storage">Storage modes (Settings → Storage)</h2>
+<p>Where changes live <em>between visits</em>, independent of the file:</p>
+<ul>
+<li><strong>Browser storage</strong> (default) — every change is snapshotted to
+localStorage, keyed by the file's app id. Reopening the same file in the
+same browser restores your latest state even if you never saved. Saving the
+file is still what makes changes permanent and portable.</li>
+<li><strong>Manual save file</strong> — nothing is kept in the browser; changes last until
+the page closes unless you save.</li>
+<li><strong>Hangar file</strong> (forced inside Hangar) — changes autosave straight to the
+file moments after you make them, and when you leave the app. Browser
+storage isn't used at all.</li>
+</ul>
+<p>The local/manual choice is remembered per browser, never written into the
+file. Ejected projects (below) are pinned to manual, since their on-disk
+files are the source of truth.</p>
+<h2 id="using-glider-settings">Settings</h2>
+<ul>
+<li><strong>App</strong> — the app's name (also settable from code via <code>setAppTitle</code>). The
+Jet syntax toggle lives in the Editor view now (next to <strong>▸ Globals</strong>),
+not here — it's a property of the code you're writing.</li>
+<li><strong>Appearance</strong> — follow system / light / dark, plus separate shell-theme
+and editor-theme choices for light and dark mode. Inside Hangar, extra
+iOS-look palettes appear in a "Hangar" group.</li>
+<li><strong>Storage</strong> — the storage mode, plus Save / Save As… / Download a Copy.</li>
+<li><strong>Data</strong> — a read-only JSON view of the app's current data (everything
+<code>useGlider</code> reads and writes) and a confirm-guarded <strong>Reset Data…</strong>.</li>
+<li><strong>About</strong> — the Glider Core version this file carries.</li>
+</ul>
+<h2 id="using-glider-eject-growing-out-of-the-built-in-editor">Eject: growing out of the built-in editor</h2>
+<p><strong>☰ → Eject as Zip…</strong> downloads the app unpacked into a three-file project:</p>
+<ul>
+<li><code>index.html</code> — the Glider runtime, its store emptied and pointed at the
+files below;</li>
+<li><code>app.jsx</code> — the app source, editable in any editor;</li>
+<li><code>data.json</code> — the current data.</li>
+</ul>
+<p>Serve the folder over HTTP (<code>npx serve</code>, <code>python3 -m http.server</code>) — the
+fetches don't work from <code>file://</code>. The page loads code and data from those
+files, so external edits are the source of truth. <strong>Save</strong> from an ejected
+page re-embeds everything into a normal single-file Glider app again. Eject
+is a pure export: the running file is unaffected.</p>
+
+</section>
+<section class="doc">
+<h1 id="writing-apps">Writing Glider apps</h1>
+<p>An app is one JSX source file that defines <code>function App()</code>. Glider transpiles
+it in the browser (Babel standalone) and renders <code>&lt;App /&gt;</code> below the menubar.
+There is no module system: <strong>no <code>import</code> or <code>export</code></strong> — everything you need
+is injected as globals, and everything else you define yourself in the same
+file (helper functions, constants, extra components are all fine).</p>
+<h2 id="writing-apps-the-injected-api">The injected API</h2>
+<pre><code class="language-jsx">// React 18 — required for JSX; plus these hooks as bare globals:
+//   useState, useEffect, useRef, useCallback, useMemo, useReducer, useId
+
+const { data, setData } = useGlider(defaults?)
+// The app's single persistent JSON data blob.
+//   - `data` is a plain object; with `defaults` given, missing top-level keys
+//     are filled from it (stored values win).
+//   - `setData(partial)` shallow-merges top-level keys into the blob:
+//     setData({ history: [...] }) replaces `history`, leaves other keys alone.
+//   - Persistence, dirty-tracking, and save all key off this blob; keep it
+//     JSON-serializable (no functions, Dates as strings/numbers, etc.).
+
+setAppTitle('Name')
+// Renames the app: menubar title, document title, save filename. Safe to call
+// during render. Note the user can rename in Settings too, so calling this
+// unconditionally on every render will fight them — call it on an event, or
+// not at all (the name is usually set once in Settings).
+
+useMenu([{ label: 'Clear History', onClick: () =&gt; ... }])
+// Registers ☰ menu items for as long as the component is mounted. Call it
+// every render with fresh closures (it's cheap; re-render only happens when
+// labels change). Items appear above the built-in Edit/Settings/Save items.
+
+requestNetwork()
+// Inside Hangar, apps get no network (http/https/ws blocked). Calling this
+// makes Hangar show a per-app network toggle for the user to grant access.
+// A no-op in ordinary browsers — safe to call unconditionally if your app
+// fetches anything.
+</code></pre>
+<p>That's the whole API, by design. State that shouldn't survive a reload
+(current input text, an open panel) is ordinary <code>useState</code>; state that should
+(the score history, the book list) goes in <code>useGlider</code>'s blob.</p>
+<h2 id="writing-apps-minimal-example">Minimal example</h2>
+<pre><code class="language-jsx">function App() {
+  const { data, setData } = useGlider({ count: 0 });
+  useMenu([{ label: 'Reset', onClick: () =&gt; setData({ count: 0 }) }]);
+  return (
+    &lt;div style={{ padding: '2rem', textAlign: 'center' }}&gt;
+      &lt;div style={{ fontSize: '3rem' }}&gt;{data.count}&lt;/div&gt;
+      &lt;button onClick={() =&gt; setData({ count: data.count + 1 })}&gt;+1&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>A fuller worked example ships as every new file's default app (a Scrabble
+scorer — open the editor on a fresh <code>dist/glider.html</code>), and twelve more live
+in <code>glider/examples/</code> (book log, pomodoro, Yahtzee scorecard, receipt
+splitter, …; see <code>glider/examples/README.md</code>).</p>
+<h2 id="writing-apps-optional-jet-syntax">Optional: Jet syntax</h2>
+<p>A <strong>Jet syntax</strong> toggle in the Editor view (next to <strong>▸ Globals</strong>, off by
+default per app) lets app code use
+<a href="https://glider-app.netlify.app/jet/README.md">Jet</a> — a Swift-flavored alternative to JSX with
+<strong>labeled arguments</strong>, <strong>trailing closures</strong>, and <strong>result-builder
+bodies</strong>. With it on, this means the same thing as the minimal example
+above:</p>
+<pre><code class="language-jsx">function App() {
+  const { data, setData } = useGlider({ count: 0 });
+  return div(class: "app") {
+    h1 { `Count: ${data.count}` }
+    button(onClick: () =&gt; setData({ count: data.count + 1 })) { "+1" }
+  }
+}
+</code></pre>
+<p>When the setting is on, Jet's compiler runs before Babel and injects one
+function per standard HTML tag plus <code>fragment</code> (<code>div</code>, <code>h1</code>, <code>button</code>,
+<code>ul</code>, <code>li</code>, … — the Jet element runtime, <code>jetElements(React)</code>; the one
+exception is <code>var</code>, a JS reserved word that can't be a global — use JSX
+<code>&lt;var&gt;</code> if you need that element) as extra globals, alongside everything
+in <a href="https://glider-app.netlify.app/docs.html#the-injected-api">The injected API</a> above. When it's off, none of this exists and app code is exactly what it
+always was — the compile pipeline doesn't change at all.</p>
+<p><strong>Writing your own components for Jet call syntax:</strong> a trailing closure is
+always the call's <em>last</em> argument. <code>Card { … }</code> compiles to
+<code>Card(() =&gt; […])</code> — the builder lands as Card's <strong>first</strong> argument, since
+there's nothing else to put it after. <code>Card(x: 1) { … }</code> compiles to
+<code>Card({x: 1}, () =&gt; […])</code> — now it's the <strong>second</strong>. A hand-written,
+<strong>stateless</strong> component meant to be called directly with a trailing
+closure needs to accept the builder wherever it lands, the same way
+<code>jetElements</code>' own tag functions do: <code>(propsOrBuilder, builder)</code>, shifting
+on <code>typeof propsOrBuilder === 'function'</code>.</p>
+<p><strong>Stateful components — mark them <code>@component</code>:</strong> calling a component
+directly runs its hooks in the <em>caller's</em> hook list, not its own — state
+won't survive independently once it's called conditionally or more than
+once. Mark any component that calls a hook, immediately before its
+top-level <code>function</code>/<code>const</code> declaration:</p>
+<pre><code class="language-jsx">@component
+function Counter({ label }) {
+  const [n, setN] = useState(0);
+  return button(onClick: () =&gt; setN(n + 1)) { `${label}:${n}` }
+}
+</code></pre>
+<p>The compiler rewrites every call to a marked name (<code>Counter()</code>,
+<code>Counter(label: "a")</code>, <code>Counter { … }</code>, all forms — unless the name is
+locally shadowed) into <code>React.createElement(Counter, …)</code>, a real mounted
+instance per call. Write the component itself exactly like an ordinary
+React function component; nothing inside it changes, and it needs none of
+the <code>(propsOrBuilder, builder)</code> shifting above.</p>
+<p>Inside a builder body, the identifier <code>__jet</code> is reserved (it names the
+compiled-in collection accumulator) — using it as a binding or reference
+there is a compile error; the name is unaffected everywhere else.</p>
+<p>See <code>jet/README.md</code> for the full syntax tour (labeled arguments incl.
+hyphenated/reserved-word keys, same-line-brace closure attachment,
+builder-body control flow and its three restrictions, the error catalog)
+and <code>JET_SPEC.md</code> for the canonical grammar.</p>
+<h2 id="writing-apps-theming-use-the-shell-variables">Theming: use the shell variables</h2>
+<p>The shell exposes its palette as CSS custom properties, and switches them
+automatically for light/dark and the user's chosen themes. Style with them
+instead of hardcoded colors and your app matches every theme:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--g-bg</code> / <code>--g-bg2</code> / <code>--g-bg3</code></td>
+<td>page background / cards &amp; panels / recessed fills</td>
+</tr>
+<tr>
+<td><code>--g-text</code> / <code>--g-text2</code> / <code>--g-text3</code></td>
+<td>body text / secondary / disabled-hint</td>
+</tr>
+<tr>
+<td><code>--g-border</code> / <code>--g-border2</code></td>
+<td>structural 1px borders / interactive-control borders</td>
+</tr>
+<tr>
+<td><code>--g-accent</code> / <code>--g-accent-text</code></td>
+<td>accent fill / text on accent</td>
+</tr>
+<tr>
+<td><code>--g-danger</code>, <code>--g-error</code>, <code>--g-warning</code>, <code>--g-success</code>, <code>--g-info</code></td>
+<td>semantic colors</td>
+</tr>
+<tr>
+<td><code>--g-link</code>, <code>--g-highlight</code>, <code>--g-insertion</code>, <code>--g-deletion</code></td>
+<td>links, selection, diff-ish accents</td>
+</tr>
+</tbody></table></div>
+<p>Conventions worth matching (the shell's own design language, <code>GLIDER_DESIGN.md</code>):
+flat solid fills, 1px borders, 4–6px radii, text-labeled buttons, and accent
+color for controls/highlights only — never body text. A card is
+<code>background: var(--g-bg2); border: 1px solid var(--g-border); border-radius: 6px; padding: 1.25rem</code>.</p>
+<h2 id="writing-apps-error-behavior-while-developing">Error behavior while developing</h2>
+<ul>
+<li><strong>Compile error</strong> (syntax, etc.): a red banner appears above the app; the
+last successfully compiled version keeps running. Fix the code and the
+banner clears.</li>
+<li><strong>Runtime error</strong> (throw during render): an error screen replaces the app
+with the message and an <strong>Open Editor</strong> button. Any code change remounts
+the app fresh.</li>
+</ul>
+<h2 id="writing-apps-portability">Portability</h2>
+<p>The same app code runs unchanged in Glider, in Hangar (which hosts Glider
+files), and in Aircraft's app windows — <code>useGlider</code> and React hooks are
+common to both shells. Aircraft additionally injects libraries and dataset
+hooks that plain Glider doesn't have; apps meant to stay portable should
+stick to the API above.</p>
+
+</section>
+<section class="doc">
+<h1 id="file-format">The Glider file format</h1>
+<p>A Glider file is a complete, valid HTML document. Everything specific to <em>your</em>
+app lives in one embedded JSON store; everything else is the Glider Core
+runtime, identical across every file of the same core version.</p>
+<h2 id="file-format-the-store-tag">The store tag</h2>
+<pre><code class="language-html">&lt;script id="glider-store" type="application/json"&gt;
+{
+  "version": 1,
+  "kind": "glider",
+  "appId": "app-m3k9xz-4fq81a",
+  "name": "Scrabble Scorer",
+  "code": "function App() { ... }",
+  "data": { "history": [ ... ] },
+  "settings": {
+    "appearance": "system",
+    "lightShellThemeId": "primaryLight",
+    "darkShellThemeId": "monokaiPro",
+    "lightEditorThemeId": "flatwhite",
+    "darkEditorThemeId": "monokaiPro"
+  }
+}
+&lt;/script&gt;
+</code></pre>
+<ul>
+<li><code>kind: "glider"</code> marks the file as a (simple) Glider file — Aircraft stores
+use the same tag id but have no <code>kind</code> field. A store without
+<code>kind: "glider"</code> is ignored and the file boots as a fresh default app.</li>
+<li><code>appId</code> gives each saved file its own localStorage bucket
+(<code>glider:&lt;appId&gt;</code>), so several Glider apps served from one origin don't
+share state. It's assigned lazily at first save; <code>null</code> until then.</li>
+<li><code>code</code> is the raw JSX source (what the editor shows), <code>data</code> the app's
+JSON blob, <code>settings</code> the appearance choices. The storage mode is
+deliberately <em>not</em> in the file — it's a per-browser choice.</li>
+<li>Ejected projects add <code>"external": { "code": "app.jsx", "data": "data.json" }</code>
+— paths relative to <code>index.html</code> that are fetched before first render; the
+embedded <code>code</code>/<code>data</code> are then empty placeholders.</li>
+</ul>
+<h2 id="file-format-the-core-version-stamp">The core version stamp</h2>
+<pre><code class="language-html">&lt;meta name="glider-core" content="1.1"&gt;
+</code></pre>
+<p>Every built and every saved file records the Glider Core version
+(<code>glider/src/version.js</code>) that wrote it, so tools like Hangar can read a
+file's version without executing it. The scheme is <strong>major.minor</strong>,
+deliberately not semver:</p>
+<ul>
+<li><strong>major</strong> — a compatibility era; a new major is a fresh lineage with no
+upgrade path from the old one.</li>
+<li><strong>minor</strong> — a migratable step: core <em>A.m</em> must read and best-effort-migrate
+files written by <em>A.(m−1)</em> (in practice the store parser accepts every
+older minor of the same major). Hangar upgrades files one minor at a time
+using bundled per-version templates.</li>
+</ul>
+<h2 id="file-format-how-saving-works">How saving works</h2>
+<p>Save rebuilds the document from the live DOM rather than editing the HTML as
+text: the document is cloned, <code>#root</code> is emptied (saved files never carry a
+stale render), the clone's store tag gets the freshly serialized JSON with
+<code>&lt;</code> escaped (so app code containing <code>&lt;/script&gt;</code> can't truncate the store),
+the core-version meta is stamped, and the missing doctype is re-prepended.
+The result is byte-complete HTML handed to whichever sink applies: the Hangar
+bridge, a Save-As file handle, or a download.</p>
+<p>Because Hangar autosaves on nearly every change, the expensive
+clone-and-serialize is cached: the multi-megabyte shell around the store JSON
+is split once and reused until the name, settings, or system color scheme
+changes.</p>
+<h2 id="file-format-compatibility-goals">Compatibility goals</h2>
+<p>The project goal (see <code>CLAUDE.md</code>) is TiddlyWiki-style behavior end to end:
+self-contained, self-saving files that could be uploaded to a TiddlyWiki
+host such as tiddlyhost.com and saved back via the host's own API without
+the host knowing the difference. The single-file/self-saving side is done;
+speaking TiddlyWiki server save protocols is future work.</p>
+<h2 id="file-format-historical-identifiers">Historical identifiers</h2>
+<p>Several names predate the Glider/Aircraft split and are kept for file
+compatibility (see <code>NAMING.md</code>): the <code>glider-store</code> tag id is shared with
+Aircraft, Aircraft's localStorage keys are <code>glider-data</code>/<code>glider-save-mode</code>,
+and its export <code>type</code> strings are <code>glider-app</code>, <code>glider-library</code>, etc.
+Don't rename any of these.</p>
+
+</section>
+<section class="doc">
+<h1 id="hangar">Hangar — the iOS container</h1>
+<p>Hangar (<code>hangar/</code>) is a native iOS app — SwiftUI, iOS 16+ — that turns a
+phone into a shelf of Glider apps. It keeps a library of ordinary Glider
+<code>.html</code> files in its Documents directory (visible in the Files app,
+syncable via iCloud Drive) and runs each one in its own <code>WKWebView</code> with
+native chrome. Design rationale lives in <code>HANGAR_PLAN.md</code>; per-file roles and
+Xcode integration steps in <code>hangar/README.md</code>.</p>
+<h2 id="hangar-what-it-does">What it does</h2>
+<ul>
+<li><strong>Library</strong> — list of installed apps with add (new from template, import
+from Files or URL, install a bundled example), duplicate, rename
+(a Hangar-only nickname; the file's own name is untouched), and delete.</li>
+<li><strong>Running apps</strong> — each app opens full-screen; the navigation bar carries
+the app's name and its ☰ menu (the page's HTML menubar is hidden and the
+menu model is mirrored over the bridge instead). Under host chrome the
+page's own edit item reads "Edit Code (in Glider)" to leave room for
+Hangar's native editor.</li>
+<li><strong>Native code editor</strong> — files on Core 1.2+ get a second menu item, "Edit
+Code (in Hangar)", next to the page's own editor. It opens a full-height
+sheet with a native (Runestone) code editor mirroring the app's current
+theme, plus a two-row keyboard accessory bar (symbols, numbers) for
+programming punctuation the system keyboard buries. <strong>Save</strong> injects the
+edited code back into the running page — which recompiles and autosaves
+exactly like an in-page edit — and closes the sheet; <strong>Cancel</strong> discards.
+Swipe-down with unsaved changes prompts Save / Discard / Keep Editing.
+Older files (below 1.2) don't get the item.</li>
+<li><strong>Autosave</strong> — the page's save lands directly on the file via the bridge;
+Glider's <code>hangar</code> storage mode debounce-saves after every change, and
+Hangar flushes all open apps when backgrounded. Users never think about
+saving.</li>
+<li><strong>Isolation</strong> — a custom <code>glider://&lt;file-id&gt;/</code> URL scheme gives every app
+its own origin, so localStorage and friends can't leak between apps.</li>
+<li><strong>Network permission</strong> — apps get <strong>no network by default</strong>: a compiled
+<code>WKContentRuleList</code> blocks http/https/ws. An app that calls
+<code>requestNetwork()</code> makes Hangar surface a per-app toggle in the nav bar;
+the user decides.</li>
+<li><strong>Native palettes</strong> — Hangar contributes iOS-look shell palettes over the
+bridge; they appear in a "Hangar" group in the app's Settings.</li>
+</ul>
+<h2 id="hangar-the-bridge-summary">The bridge (summary)</h2>
+<p>Injected at document start into every page:</p>
+<pre><code>window.__gliderHost = {
+  platform: 'hangar-ios',
+  shellPalettes,            // extra --g-* palettes for Settings
+  save(html),               // write the file to the library
+  menuChanged(payload),     // page → host: { name, items } menu model
+  requestNetwork(),         // page → host: ask for the network toggle
+}
+</code></pre>
+<p>and the page exposes <code>window.__glider = { save, coreVersion, menuAction }</code>
+for the host to flush saves and invoke menu items. The presence of
+<code>__gliderHost.save</code> is what flips Glider into <code>hangar</code> storage mode. The
+precise contract is specified in
+<a href="https://glider-app.netlify.app/docs.html#for-agents"><code>../agent/reference/host-bridge.md</code></a> and
+<code>hangar/README.md</code> — the two sides must change together.</p>
+<h2 id="hangar-core-versions-and-upgrades">Core versions and upgrades</h2>
+<p>Hangar bundles one Glider build per supported core version
+(<code>GliderTemplate-&lt;major&gt;.&lt;minor&gt;.html</code>) plus <code>GliderExamples.json</code>
+(regenerated by <code>npm run build:examples</code>). "New App" uses the newest
+template; older templates exist so installed files can be upgraded one minor
+step at a time, per the core versioning contract
+(<a href="https://glider-app.netlify.app/docs.html#file-format">file format</a>). Each file's version is read from its
+<code>glider-core</code> meta tag, not the filename.</p>
+<h2 id="hangar-repo-specifics">Repo specifics</h2>
+<p>There's deliberately no <code>Package.swift</code>: the Xcode project lives in
+<code>hangar/Hangar.xcodeproj</code> with sources under <code>hangar/Sources/</code>. App Store
+readiness material (privacy manifest, review notes) is in
+<code>hangar/PrivacyInfo.xcprivacy</code> and <code>hangar/APP_STORE_REVIEW_NOTES.md</code>.</p>
+
+</section>
+<section class="doc">
+<h1 id="aircraft">Aircraft — the multi-window version</h1>
+<p>Aircraft (<code>aircraft/</code> → <code>dist/aircraft.html</code>) is the original, full version of
+this project: still one self-contained HTML file, but hosting a whole
+<em>workspace</em> rather than a single app. It was called "Glider" before the
+simple one-app version took that name (<code>NAMING.md</code>); its architecture
+decisions — the authoritative documentation for it — are recorded in
+<code>DECISIONS.md</code> at the repo root (which predates the rename and says "Glider"
+throughout while meaning Aircraft).</p>
+<h2 id="aircraft-what-it-adds-over-glider">What it adds over Glider</h2>
+<ul>
+<li><strong>Many entities in one file</strong> — apps, <strong>libraries</strong> (shared code that apps
+and other libraries can depend on), <strong>notes</strong> (Markdown with a live
+inline-rendering editor), and <strong>datasets</strong> (first-class shared data with
+dependency-gated access).</li>
+<li><strong>Window management</strong> — every entity opens in a window on a canvas, under
+one of four pluggable WM styles: River+Stack, Floating, Docked (IDE-style
+fixed zones), and FlexGrid (shelves with aligned/masonry grids). Windows
+have macOS-style traffic lights; each style ships a crash-course note.</li>
+<li><strong>Sidebar &amp; command palette</strong> — entity lists with context menus, fuzzy
+search, and a keyboard-driven command palette.</li>
+<li><strong>Import/export</strong> — entities exchange as JSON with <code>type</code> strings like
+<code>glider-app</code>, <code>glider-library</code>, <code>glider-note</code> (names kept for
+compatibility).</li>
+<li><strong>Richer app runtime</strong> — apps get <code>useGlider</code> plus their declared library
+dependencies and dataset hooks injected as globals.</li>
+</ul>
+<h2 id="aircraft-relationship-to-glider">Relationship to Glider</h2>
+<p>Glider was extracted as the deliberately-simple sibling, and the two stay
+compatible where it matters:</p>
+<ul>
+<li><strong>App code is portable</strong> — both shells inject <code>useGlider</code> and the React
+hooks, so an app written for Glider runs in an Aircraft window (Aircraft
+apps that use libraries or datasets don't port back).</li>
+<li><strong>Shared theme sources</strong> — Glider imports three leaf modules from
+Aircraft's tree (<code>transpile.js</code>, <code>shellThemes.js</code>, <code>themes.js</code>), so JSX
+transpilation, the <code>--g-*</code> shell palettes, and the editor themes are
+identical in both.</li>
+<li><strong>Different stores</strong> — both embed <code>&lt;script id="glider-store"&gt;</code>, but
+Aircraft's store has no <code>kind</code> field (Glider's says <code>kind: "glider"</code>) and
+holds many entities plus WM state; Aircraft persists to the
+<code>glider-data</code> localStorage key.</li>
+</ul>
+<h2 id="aircraft-building-and-running">Building and running</h2>
+<pre><code>npm run dev:aircraft     # dev server
+npm run build:aircraft   # → dist/aircraft.html
+</code></pre>
+<p>For feature-level detail (WM style semantics, dataset design, the meta-app
+dependency tree, theming engine), read <code>DECISIONS.md</code>,
+<code>WM_STYLE_PROPOSALS.md</code>, and <code>DATASET_SYSTEM_PROPOSAL.md</code> at the repo root.</p>
+
+</section>
+<section class="doc">
+<h1 id="development">Developing this repo</h1>
+<h2 id="development-layout">Layout</h2>
+<pre><code>glider/            Glider (simple one-app version)
+  index.html         dev entry; carries the placeholder store tag
+  src/               shell: store, save, runner, theme, components/
+  examples/          example apps (app.jsx + meta.json [+ data.json] each)
+aircraft/          Aircraft (original multi-window version)
+  index.html, src/
+hangar/            Hangar (iOS container): Sources/*.swift, Xcode project,
+                   bundled GliderTemplate-*.html + GliderExamples.json
+dist/              committed build output: glider.html, aircraft.html,
+                   glider-examples/
+scripts/           build-examples.mjs
+docs/              this documentation (see docs/README.md)
+</code></pre>
+<p>Root-level <code>*.md</code> files are design records: <code>NAMING.md</code>, <code>GLIDER_DESIGN.md</code>
+(shell design language), <code>GLIDER_PLAN.md</code>, <code>HANGAR_PLAN.md</code>, <code>DECISIONS.md</code>
+(Aircraft), proposals.</p>
+<h2 id="development-build-amp-dev">Build &amp; dev</h2>
+<pre><code>npm install
+npm run dev              # Vite dev server for Glider
+npm run dev:aircraft     # …for Aircraft
+npm run build:glider     # → dist/glider.html (single file)
+npm run build:aircraft   # → dist/aircraft.html
+npm run build:examples   # → dist/glider-examples/*.html + hangar/GliderExamples.json
+npm run build:docs       # → dist/docs.html (from docs/ + docs/template.html)
+npm run build            # all four, in that order
+</code></pre>
+<p>Both Vite configs (<code>vite.glider.config.js</code>, <code>vite.config.js</code>) use
+<code>vite-plugin-singlefile</code> to inline everything, write into the shared <code>dist/</code>
+with <code>emptyOutDir: false</code> (so they don't delete each other's output), and
+stamp the <code>glider-core</code> meta tag. <code>build:examples</code> merges each example's
+source into the already-built <code>dist/glider.html</code>, so run <code>build:glider</code>
+first when the core changed.</p>
+<h2 id="development-process-rules-from-claude-md-binding">Process rules (from <code>CLAUDE.md</code> — binding)</h2>
+<ul>
+<li><strong>No browser testing</strong> — this is a siloed dev machine; verify by static
+reading/headless techniques, not Playwright or a browser.</li>
+<li><strong>Commit after every change</strong>, including regenerated <code>dist/</code> files whenever
+a change affects build output. Someone else pulls and tests.</li>
+<li><strong>Document decisions in the repo</strong> (like this manual, <code>DECISIONS.md</code>,
+proposal files) rather than relying on chat history. For large
+architecture changes, write and commit a root-level pros/cons proposal
+<code>.md</code> first.</li>
+</ul>
+<h2 id="development-conventions">Conventions</h2>
+<ul>
+<li><strong>Shell UI</strong> follows <code>GLIDER_DESIGN.md</code>: flat fills, 1px borders, 4–6px
+radii, text over icons, accent color only for controls — and generous,
+card-based layouts.</li>
+<li><strong>Cross-tree imports</strong>: Glider may import Aircraft's <em>leaf</em> modules only —
+currently <code>aircraft/src/lib/transpile.js</code>, <code>shellThemes.js</code>, <code>themes.js</code>.
+Nothing shell-related, and nothing in the other direction.</li>
+<li><strong>Compatibility identifiers</strong> (store tag id, localStorage keys, export
+<code>type</code> strings, <code>useGlider</code>/<code>GliderContext</code>, package name) keep their
+historical "glider" names even where they belong to Aircraft — see
+<code>NAMING.md</code> before renaming anything.</li>
+<li><strong>Core version</strong> (<code>glider/src/version.js</code>): bump the minor for store-shape
+or runtime changes that old files must survive; keep <code>normalize()</code> in
+<code>store.js</code> accepting older minors; add (never replace) a
+<code>GliderTemplate-&lt;version&gt;.html</code> in <code>hangar/</code> when a new minor ships.</li>
+</ul>
+<h2 id="development-where-agents-should-look">Where agents should look</h2>
+<p><code>CLAUDE.md</code> is the agent entry point; the precise runtime/format/bridge
+specs live in <a href="https://glider-app.netlify.app/docs.html#for-agents"><code>../agent/reference/</code></a>.</p>
+
+</section>
+<section class="doc">
+<h1 id="for-agents">For agents</h1>
+<p>To have an AI model (or any coding agent) <strong>write a Glider app for
+you</strong>, paste the block below into its prompt — as a system prompt, as
+project instructions, or simply ahead of your request. It is self-contained:
+the model needs no access to this repo or this page. Then ask for the app you
+want (“a tip calculator”, “a reading log grouped by
+author”).</p>
+<ul>
+<li>The model's entire deliverable is <strong>one JSX source file defining
+<code>function App()</code></strong> — paste it into Glider's editor
+(☰&nbsp;→&nbsp;Edit Code), replacing what's there.</li>
+<li>The block is the contents of <code>docs/agent/PROMPT.md</code> in the
+repo; this page renders it verbatim, so the copy button always matches the
+committed version.</li>
+</ul>
+<h2 id="for-agents-prompt-block">The prompt block</h2>
+<div class="prompt-wrap">
+<button class="copy-btn" type="button">Copy</button>
+<pre><code># Glider app authoring context
+
+You are writing an app for Glider: a self-contained single-HTML-file app runner. Your entire deliverable is ONE JSX source file that defines `function App()`. Glider transpiles it in the browser and renders `&lt;App /&gt;` under a thin menubar. Output only the JSX source — no HTML, no build config.
+
+## Hard rules
+
+- Define `function App() { ... }` at top level. It is the root component.
+- NO `import` or `export` statements — there is no module system. Helper functions, constants, and extra components are defined in the same file.
+- No external resources: no CDN scripts, no npm packages, no stylesheets. Styling is inline `style={{...}}` objects (a `&lt;style&gt;` tag rendered by the app is acceptable for pseudo-classes/animations).
+- Assume no network. In some hosts http/https/ws are blocked by default; if the app genuinely needs fetch, call `requestNetwork()` once (see below).
+
+## Injected globals (everything available — nothing else is)
+
+- `React` (v18) and bare hooks: `useState`, `useEffect`, `useRef`, `useCallback`, `useMemo`, `useReducer`, `useId`.
+- `useGlider(defaults?) -&gt; { data, setData }` — THE persistence API. `data` is one JSON object that survives reloads and travels with the file. If `defaults` is passed, missing top-level keys are filled from it (stored values win). `setData(partial)` shallow-merges top-level keys: `setData({ items: next })` replaces `items`, leaves other keys alone. Keep `data` JSON-serializable. Use `useGlider` for anything worth keeping (logs, lists, scores); use plain `useState` for transient UI state (current input text, open/closed panels).
+- `useMenu([{ label, onClick }, ...])` — adds items to the app's ☰ menu. Call it every render (top level of App, like a hook) with fresh closures. Good for infrequent actions like "Clear History" or "Reset".
+- `setAppTitle(name)` — renames the app. Users can also rename in Settings, so call it from an event handler if at all, not unconditionally every render.
+- `requestNetwork()` — asks a native host to offer the user a network permission toggle; no-op in browsers. Call once (e.g. in an effect) if the app uses fetch.
+
+## Optional: Jet syntax
+
+Default to plain JSX per the rules above unless told this app has Jet
+syntax turned on (off by default). If it is, you may write app code in
+Jet instead: a Swift-flavored alternative syntax with labeled arguments
+and trailing closures.
+
+- **Labeled arguments** fold into a props object on any call, not just
+  elements: `div(class: "app", id: x)` means `div({class: "app", id: x})`.
+- **Trailing closures**: `tag { ... }` appends a closure as the call's
+  last argument — `div { ... }` compiles to `div(() =&gt; [...])`;
+  `div(class: "x") { ... }` compiles to `div({class: "x"}, () =&gt; [...])`.
+  The `{` must be on the same line as whatever precedes it, or it's just
+  an ordinary block statement.
+- **Builder bodies**: each statement in `{ ... }` becomes a collected
+  child of the array the receiving function gets — reaching through
+  `if`/`else`, `switch`, and `for...of`. `return` and every loop other
+  than `for...of` (`while`, `do-while`, C-style `for`, `for...in`,
+  `for await`) are compile errors inside one; assignments and `++`/`--`
+  execute normally and are not collected. `__jet` is reserved inside
+  builder bodies (it's the name of the compiled-in collection
+  accumulator) — don't declare or reference a variable with that name
+  there.
+- Injected tags (only when the setting is on): one function per standard
+  HTML tag plus `fragment` (`div`, `h1`, `button`, `ul`, `li`, …), same
+  call syntax as any other Jet call — except `var`, a JS reserved word,
+  which is not injected (use JSX `&lt;var&gt;` if you need that element). JSX
+  still works too and can coexist with Jet in the same file — prefer one
+  style per component.
+- **Parenless-component wrinkle**: `Card { ... }` compiles to
+  `Card(() =&gt; [...])` — the builder lands as Card's FIRST argument, since
+  nothing else precedes it — while `Card(x: 1) { ... }` compiles to
+  `Card({x: 1}, () =&gt; [...])`, where it's the SECOND. Any component you
+  define must accept the builder wherever it lands. This only applies to
+  components called directly (see next bullet for stateful ones).
+- **Stateful components need `@component`**: calling a component directly
+  (`Counter()`) runs its hooks in the CALLER's hook list — fine for a
+  stateless helper, but state won't survive independently once it's called
+  conditionally or more than once. Mark any component that calls a hook:
+  ```jsx
+  @component
+  function Counter({ label }) {
+    const [n, setN] = useState(0)
+    return button(onClick: () =&gt; setN(n + 1)) { `${label}:${n}` }
+  }
+  ```
+  Put `@component` immediately before the `function`/`const` declaration
+  (module top level only). The compiler rewrites every call to `Counter`
+  (`Counter()`, `Counter(label: "a")`, `Counter { ... }`, all forms) into a
+  real mounted instance — write `Counter` as an ordinary React component,
+  nothing else changes.
+
+```jsx
+function App() {
+  const { data, setData } = useGlider({ count: 0 });
+  return div(class: "app") {
+    h1 { `Count: ${data.count}` }
+    button(onClick: () =&gt; setData({ count: data.count + 1 })) { "+1" }
+  }
+}
+```
+
+## Theming
+
+The shell sets CSS variables that follow the user's light/dark theme. Use them instead of hardcoded colors:
+
+- Backgrounds: `--g-bg` (page), `--g-bg2` (cards/panels), `--g-bg3` (recessed)
+- Text: `--g-text`, `--g-text2` (secondary), `--g-text3` (hints/disabled)
+- Borders: `--g-border` (structural), `--g-border2` (interactive controls)
+- Accent: `--g-accent` fill with `--g-accent-text` on it — for primary buttons/highlights only, never body text
+- Semantic: `--g-danger`, `--g-error`, `--g-warning`, `--g-success`, `--g-info`, `--g-link`, `--g-highlight`
+
+Visual conventions: flat solid fills (no gradients/translucency), 1px borders, 4–6px border radius, text-labeled buttons. Card pattern: `{ background: 'var(--g-bg2)', border: '1px solid var(--g-border)', borderRadius: '6px', padding: '1.25rem' }`. Center content with a max-width and give it generous padding; inputs/buttons inherit `fontFamily` and use `1rem` text.
+
+## Shape of a typical app
+
+```jsx
+function App() {
+  const { data, setData } = useGlider({ history: [] });
+  const [input, setInput] = useState('');
+
+  useMenu([
+    { label: 'Clear History', onClick: () =&gt; setData({ history: [] }) },
+  ]);
+
+  const add = () =&gt; {
+    if (!input.trim()) return;
+    setData({ history: [{ text: input.trim(), at: Date.now() }, ...data.history] });
+    setInput('');
+  };
+
+  return (
+    &lt;div style={{ padding: '2rem 1.25rem', maxWidth: '26rem', margin: '0 auto' }}&gt;
+      {/* cards, inputs, lists — styled with var(--g-*) */}
+    &lt;/div&gt;
+  );
+}
+```
+
+Errors are forgiving during development (compile errors banner over the last good version; runtime errors show an error screen), but ship code that renders sensibly from `useGlider` defaults on first run with empty data.</code></pre>
+</div>
+<h2 id="for-agents-reference">Working on Glider itself</h2>
+<p class="hint">Agents contributing to this codebase (rather than writing
+apps for it) should start from <code>CLAUDE.md</code> at the repo root and
+the long-form specs in <code>docs/agent/reference/</code> — repo map and
+invariants, the app runtime API, the store format and save pipeline, and the
+host bridge contract. Those pages assume repo access and are deliberately not
+rendered here.</p>
+</section>
+  </main>
+</div>
+<script>
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pre = btn.parentElement.querySelector('pre');
+      navigator.clipboard.writeText(pre.textContent).then(function () {
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = old; }, 1200);
+      });
+    });
+  });
+</script>
+
+
+</body></html>
